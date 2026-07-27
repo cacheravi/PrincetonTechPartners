@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princeton Technology Partners — Practical technology for MSMEs</title>
+<meta name="description" content="We build focused software products for small and mid-sized businesses — the veterinary clinics, dental practices, and independent operators who keep the economy moving.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: oklch(0.98 0.004 90); }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: oklch(0.7 0.14 55 / 0.3); }
+
+  .nav-link:hover { color: oklch(0.22 0.015 260) !important; }
+  .btn-primary:hover { background: oklch(0.3 0.04 258) !important; }
+  .btn-secondary:hover { border-color: oklch(0.5 0.01 90) !important; }
+  .product-link:hover { gap: 10px !important; }
+  .email-btn:hover { background: oklch(0.3 0.04 258) !important; }
+
+  @media (max-width: 768px) {
+    .nav-bar { padding: 16px 24px !important; }
+    .nav-links { display: none !important; }
+    .hero { padding: 80px 24px 64px !important; }
+    .hero h1 { font-size: 36px !important; }
+    .hero p { font-size: 17px !important; }
+    .mission-strip { padding: 56px 24px !important; }
+    .mission-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .portfolio-section { padding: 80px 24px !important; }
+    .product-card { grid-template-columns: 1fr !important; }
+    .product-visual { min-height: 160px !important; }
+    .philosophy-section { padding: 80px 24px !important; }
+    .contact-section { padding: 80px 24px !important; }
+    .footer { padding: 24px !important; flex-direction: column !important; gap: 12px !important; text-align: center !important; }
+  }
+</style>
+</head>
+<body>
+
+<div style="font-family: 'Inter', Helvetica, Arial, sans-serif; color: oklch(0.22 0.015 260); background: oklch(0.98 0.004 90); width: 100%; overflow-x: hidden;">
+
+  <!-- NAV -->
+  <div class="nav-bar" style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 22px 64px; background: oklch(0.98 0.004 90 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid oklch(0.9 0.006 90);">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <svg width="30" height="30" viewBox="0 0 30 30" style="flex-shrink: 0;">
+        <rect x="1" y="1" width="28" height="28" rx="6" fill="none" stroke="oklch(0.24 0.06 250)" stroke-width="1.6"></rect>
+        <rect x="8" y="8" width="14" height="14" rx="3" fill="oklch(0.62 0.15 55)"></rect>
+      </svg>
+      <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; font-weight: 600; letter-spacing: 0.01em; color: oklch(0.22 0.03 255);">Princeton Technology Partners</span>
+    </div>
+    <div class="nav-links" style="display: flex; align-items: center; gap: 40px; font-size: 15px; font-weight: 500; color: oklch(0.4 0.015 260);">
+      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#philosophy" class="nav-link">Philosophy</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero" style="padding: 140px 64px 120px; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px;">
+    <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: oklch(0.55 0.14 55);">Building software for the businesses that run the world</div>
+    <h1 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 64px; line-height: 1.08; font-weight: 600; margin: 0; max-width: 900px; color: oklch(0.2 0.03 258); text-wrap: pretty;">
+      Practical technology for the businesses everyone else overlooks.
+    </h1>
+    <p style="font-size: 19px; line-height: 1.6; max-width: 640px; color: oklch(0.4 0.015 260); margin: 0; text-wrap: pretty;">
+      We build focused software products for small and mid-sized businesses &mdash; the veterinary clinics, dental practices, and independent operators who keep the economy moving but get left behind by enterprise software.
+    </p>
+    <div style="display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap;">
+      <a href="#portfolio" class="btn-primary" style="padding: 14px 28px; background: oklch(0.22 0.03 258); color: oklch(0.98 0.004 90); font-size: 15px; font-weight: 600; border-radius: 4px;">See our portfolio</a>
+      <a href="#contact" class="btn-secondary" style="padding: 14px 28px; background: transparent; color: oklch(0.22 0.03 258); font-size: 15px; font-weight: 600; border-radius: 4px; border: 1px solid oklch(0.8 0.01 90);">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- MISSION STRIP -->
+  <div class="mission-strip" style="background: oklch(0.22 0.03 258); padding: 72px 64px;">
+    <div class="mission-grid" style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;">
+      <div>
+        <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; color: oklch(0.95 0.005 90); margin-bottom: 10px;">MSME-first</div>
+        <div style="font-size: 15.5px; line-height: 1.6; color: oklch(0.72 0.015 260);">Micro, small, and mid-sized businesses are underserved by software built for enterprises. We build for them specifically.</div>
+      </div>
+      <div>
+        <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; color: oklch(0.95 0.005 90); margin-bottom: 10px;">Operator-led</div>
+        <div style="font-size: 15.5px; line-height: 1.6; color: oklch(0.72 0.015 260);">Every product starts with real operators in a real industry &mdash; not a generic platform looking for a use case.</div>
+      </div>
+      <div>
+        <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; color: oklch(0.95 0.005 90); margin-bottom: 10px;">Built to last</div>
+        <div style="font-size: 15.5px; line-height: 1.6; color: oklch(0.72 0.015 260);">We take a long-term ownership approach: fewer products, deeper commitment, decades-long horizons.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div id="portfolio" class="portfolio-section" style="padding: 120px 64px; max-width: 1180px; margin: 0 auto;">
+    <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: oklch(0.55 0.14 55); margin-bottom: 16px;">Portfolio</div>
+    <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 600; margin: 0 0 56px; color: oklch(0.2 0.03 258);">Products for the industries we serve</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <!-- GrannyMD -->
+      <div class="product-card" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; border: 1px solid oklch(0.9 0.006 90); border-radius: 10px; overflow: hidden; background: white;">
+        <div style="padding: 48px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 40px; height: 40px; border-radius: 8px; background: oklch(0.62 0.15 55); display: flex; align-items: center; justify-content: center; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; color: white; font-size: 18px;">G</div>
+            <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; color: oklch(0.2 0.03 258);">GrannyMD</div>
+          </div>
+          <div style="font-size: 15px; font-weight: 600; color: oklch(0.5 0.02 260); text-transform: uppercase; letter-spacing: 0.06em;">Live product</div>
+          <p style="font-size: 16px; line-height: 1.65; color: oklch(0.4 0.015 260); margin: 0;">
+            A senior care and home health platform helping families and caregivers coordinate medication, appointments, and daily care for aging loved ones.
+          </p>
+          <a href="https://grannymd.com" target="_blank" rel="noopener" class="product-link" style="margin-top: 8px; font-size: 15px; font-weight: 600; color: oklch(0.22 0.03 258); display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s;">
+            Visit grannymd.com &rarr;
+          </a>
+        </div>
+        <div class="product-visual" style="background: repeating-linear-gradient(135deg, oklch(0.94 0.01 55), oklch(0.94 0.01 55) 10px, oklch(0.97 0.006 55) 10px, oklch(0.97 0.006 55) 20px); display: flex; align-items: center; justify-content: center; min-height: 260px;">
+          <span style="font-family: monospace; font-size: 13px; color: oklch(0.5 0.02 55); letter-spacing: 0.02em;">product screenshot</span>
+        </div>
+      </div>
+
+      <!-- Vertical CRM -->
+      <div class="product-card" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; border: 1px solid oklch(0.9 0.006 90); border-radius: 10px; overflow: hidden; background: white;">
+        <div style="padding: 48px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 40px; height: 40px; border-radius: 8px; background: oklch(0.4 0.02 260); display: flex; align-items: center; justify-content: center; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; color: white; font-size: 18px;">?</div>
+            <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600; color: oklch(0.2 0.03 258);">Vertical CRM &amp; Operations</div>
+          </div>
+          <div style="font-size: 15px; font-weight: 600; color: oklch(0.55 0.14 55); text-transform: uppercase; letter-spacing: 0.06em;">In development</div>
+          <p style="font-size: 16px; line-height: 1.65; color: oklch(0.4 0.015 260); margin: 0;">
+            An all-in-one CRM, accounting, and operations platform for practice-based businesses &mdash; starting with veterinarians and dentists. One system to run the whole practice.
+          </p>
+          <div style="margin-top: 8px; font-size: 15px; font-weight: 600; color: oklch(0.5 0.02 260);">Details coming soon</div>
+        </div>
+        <div class="product-visual" style="background: repeating-linear-gradient(135deg, oklch(0.93 0.006 260), oklch(0.93 0.006 260) 10px, oklch(0.96 0.004 260) 10px, oklch(0.96 0.004 260) 20px); display: flex; align-items: center; justify-content: center; min-height: 260px;">
+          <span style="font-family: monospace; font-size: 13px; color: oklch(0.5 0.01 260); letter-spacing: 0.02em;">product screenshot</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHY -->
+  <div id="philosophy" class="philosophy-section" style="background: oklch(0.96 0.007 70); padding: 120px 64px;">
+    <div style="max-width: 780px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+      <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: oklch(0.55 0.14 55);">Philosophy</div>
+      <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; margin: 0; color: oklch(0.2 0.03 258); text-wrap: pretty;">
+        Most software gets built for the largest customer. We build for the most overlooked one.
+      </h2>
+      <p style="font-size: 17px; line-height: 1.7; color: oklch(0.4 0.015 260); margin: 0; text-wrap: pretty;">
+        Micro, small, and mid-sized enterprises make up the vast majority of businesses in the world &mdash; yet most technology is designed for the enterprises above them. We pick one industry at a time, understand it deeply, and build software that fits how that business actually runs. No bloated platforms, no one-size-fits-all suites.
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="contact-section" style="padding: 120px 64px; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px;">
+    <h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; margin: 0; color: oklch(0.2 0.03 258);">Working on something MSMEs need?</h2>
+    <p style="font-size: 17px; line-height: 1.65; color: oklch(0.4 0.015 260); max-width: 520px; margin: 0;">
+      We're always looking for the next industry to go deep on. Reach out if you're an operator, builder, or investor interested in this space.
+    </p>
+    <a href="mailto:hello@princetontechnologypartners.com" class="email-btn" style="margin-top: 8px; padding: 16px 32px; background: oklch(0.22 0.03 258); color: oklch(0.98 0.004 90); font-size: 15px; font-weight: 600; border-radius: 4px;">hello@princetontechnologypartners.com</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer" style="border-top: 1px solid oklch(0.9 0.006 90); padding: 32px 64px; display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <svg width="20" height="20" viewBox="0 0 30 30">
+        <rect x="1" y="1" width="28" height="28" rx="6" fill="none" stroke="oklch(0.6 0.01 260)" stroke-width="1.6"></rect>
+        <rect x="8" y="8" width="14" height="14" rx="3" fill="oklch(0.62 0.15 55)"></rect>
+      </svg>
+      <span style="font-size: 14px; color: oklch(0.5 0.015 260);">&copy; 2026 Princeton Technology Partners</span>
+    </div>
+    <div style="font-size: 14px; color: oklch(0.55 0.015 260);">princetontechnologypartners.com</div>
+  </div>
+
+</div>
+
+</body>
+</html>
