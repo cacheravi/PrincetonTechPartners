@@ -16,24 +16,7 @@ The one-time setup below needs AWS admin access to account `066196453540` and ad
 aws s3api head-bucket --bucket princetontechnologypartners.com
 ```
 
-If this says `Not Found`, the bucket must be recreated before any deploy can work (CloudFront's origin is `princetontechnologypartners.com.s3-website-us-east-1.amazonaws.com`):
-
-```sh
-aws s3api create-bucket --bucket princetontechnologypartners.com --region us-east-1
-aws s3 website s3://princetontechnologypartners.com --index-document index.html --error-document index.html
-aws s3api put-public-access-block --bucket princetontechnologypartners.com \
-  --public-access-block-configuration "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=false,RestrictPublicBuckets=false"
-aws s3api put-bucket-policy --bucket princetontechnologypartners.com --policy '{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Sid": "PublicReadForWebsiteEndpoint",
-    "Effect": "Allow",
-    "Principal": "*",
-    "Action": "s3:GetObject",
-    "Resource": "arn:aws:s3:::princetontechnologypartners.com/*"
-  }]
-}'
-```
+The bucket stays private. CloudFront reads it through a REST origin with Origin Access Control (OAC), so no public-read bucket policy or S3 website hosting is needed. The deploy role only writes objects; it never changes the bucket policy.
 
 ## 1. Create the GitHub OIDC identity provider (once per AWS account)
 
