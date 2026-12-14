@@ -3,10 +3,26 @@ name: Deploy to S3 + CloudFront
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
+# Required for GitHub OIDC: lets the job request a short-lived token
+# that AWS exchanges for temporary credentials. No AWS keys are stored in GitHub.
 permissions:
   id-token: write
   contents: read
+
+# Never run two deploys at once; a newer push cancels an in-flight one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+# All AWS targets come from repository variables (Settings > Secrets and
+# variables > Actions > Variables), so a new bucket or distribution only
+# needs a variable change. See .github/DEPLOY.md.
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  S3_BUCKET: ${{ vars.S3_BUCKET }}
+  CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
 
 jobs:
   deploy:
@@ -14,15 +30,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Configure AWS credentials
+      - name: Check deploy variables are set
+        env:
+          AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          missing=0
+          for v in AWS_DEPLOY_ROLE_ARN S3_BUCKET CLOUDFRONT_DISTRIBUTION_ID; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Repository variable $v is not set. See .github/DEPLOY.md."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: gh-deploy-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
 
-      - name: Sync to S3
-        run: aws s3 sync . s3://princetontechnologypartners.com --exclude ".git/*" --exclude ".github/*" --delete
+      - name: Sync site to S3
+        run: |
+          aws s3 sync . "s3://${S3_BUCKET}" \
+            --delete \
+            --exclude ".*" \
+            --exclude "*/.*" \
+            --exclude "*.md"
 
-      - name: Invalidate CloudFront
-        run: aws cloudfront create-invalidation --distribution-id E13UKT5BMSP8OM --paths "/*"
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" \
+            --paths "/*"
