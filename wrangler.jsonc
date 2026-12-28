@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "princetontechpartners",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  // Only files in public/ are published to the website.
+  "assets": {
+    "directory": "./public"
+  }
+}
