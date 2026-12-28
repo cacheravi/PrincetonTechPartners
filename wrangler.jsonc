@@ -6,5 +6,7 @@
   // Only files in public/ are published to the website.
   "assets": {
     "directory": "./public"
-  }
+  },
+  // Required by Cloudflare's preview builds of pull requests, even when empty.
+  "previews": {}
 }
